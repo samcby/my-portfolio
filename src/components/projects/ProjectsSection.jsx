@@ -42,7 +42,7 @@ const ProjectsSection = ({ compact = false }) => {
 
     let projects = PROJECT_DATA.filter((project) => {
       const matchesTag = tag === "All" || project.tag.includes(tag);
-      const haystack = [project.title, project.description, project.year, ...(project.stack || []), ...(project.tag || [])]
+      const haystack = [project.title, project.description, project.year, project.period || "", ...(project.stack || []), ...(project.tag || [])]
         .join(" ")
         .toLowerCase();
       const matchesSearch = normalizedSearch === "" || haystack.includes(normalizedSearch);
@@ -55,13 +55,16 @@ const ProjectsSection = ({ compact = false }) => {
         return a.title.localeCompare(b.title);
       }
 
-      if (sortBy === "newest") {
-        const yearDiff = (b.year || 0) - (a.year || 0);
-        return yearDiff !== 0 ? yearDiff : (a.id || 0) - (b.id || 0);
+      if (sortBy === "featured" && a.featured !== b.featured) {
+        return Number(b.featured) - Number(a.featured);
       }
 
-      if (a.featured !== b.featured) {
-        return Number(b.featured) - Number(a.featured);
+      const ongoingDiff = Number(Boolean(b.ongoing)) - Number(Boolean(a.ongoing));
+      if (ongoingDiff !== 0) return ongoingDiff;
+
+      if (a.ongoing && b.ongoing) {
+        const startDateDiff = (b.startDate || "").localeCompare(a.startDate || "");
+        if (startDateDiff !== 0) return startDateDiff;
       }
 
       const yearDiff = (b.year || 0) - (a.year || 0);

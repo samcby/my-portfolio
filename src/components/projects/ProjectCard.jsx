@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useTheme } from "@/context/ThemeContext";
 
 const ProjectCard = memo(
-  ({ imgUrl, title, description, gitUrl, previewUrl, tag = [], year, featured, stack = [], linkLabel }) => {
+  ({ imgUrl, title, description, gitUrl, previewUrl, tag = [], year, period, featured, stack = [], linkLabel }) => {
     const { isDarkMode } = useTheme();
     const visibleTags = tag.filter((item) => item !== "All").slice(0, 2);
     const hasPreview = previewUrl && previewUrl !== "/";
@@ -53,7 +53,7 @@ const ProjectCard = memo(
                 isDarkMode ? "bg-[#002b36]/85 text-[#fdf6e3]" : "bg-white/85 text-[#002b36]"
               }`}
             >
-              {year}
+              {period || year}
             </span>
           </div>
         </div>

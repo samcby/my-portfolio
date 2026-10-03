@@ -1,5 +1,25 @@
 const TIMELINE_ITEMS = [
   {
+    date: "May 2026 - Present",
+    title: "Pipeline-Level Control and Evaluation of a SpinalHDL-Based RISC-V Core",
+    location: "UCLA | Los Angeles, CA",
+    description:
+      "Validating a SpinalHDL-generated RV32IM core and developing pipeline-freeze control for instruction-level performance and side-channel waveform analysis.",
+    logo: "https://p.ipic.vip/q1ysgx.png",
+    details:
+      "This ongoing UCLA project validates a SpinalHDL-generated RV32IM core through RTL simulation and FPGA bring-up on a Xilinx Arty Z7-20. Work includes debugging dependency and integration issues and developing a pipeline-freeze mechanism for stage-level control. The mechanism is used to characterize instruction-level performance and side-channel waveform detection across arithmetic, memory-access, and branch instructions and their combinations.",
+  },
+  {
+    date: "Sep 2025 - Present",
+    title: "Design of a Complex Out-of-Order RISC-V processor implemented in SystemVerilog",
+    location: "UCLA | Los Angeles, CA",
+    description:
+      "Developing a comprehensive out-of-order RISC-V processor in SystemVerilog with renaming, dispatch, reservation stations, and advanced execution features.",
+    logo: "https://p.ipic.vip/q1ysgx.png",
+    details:
+      "This ongoing UCLA project designs and implements a complex out-of-order RISC-V processor in SystemVerilog. The processor supports out-of-order execution, register renaming, dispatch, reservation stations, and advanced execution flow, with development continuing since September 2025.",
+  },
+  {
     date: "Jan 2026 - Dec 2026",
     title: "MNIST CNN NPU Design and Verification (Tape Out)",
     location: "UCLA | Los Angeles, CA",
@@ -28,16 +48,6 @@ const TIMELINE_ITEMS = [
     logo: "https://p.ipic.vip/q1ysgx.png",
     details:
       "Developed a lightweight processing-in-memory prototype in gem5 with a magic-instruction interface and a memory-side execution path for sparse accumulation updates. Evaluated microbenchmarks and an SpMV-style kernel across cache and memory-timing settings to study performance, locality, coherence effects, and data-movement tradeoffs versus a CPU baseline.",
-  },
-  {
-    date: "Sep 2025 - Dec 2025",
-    title: "Design of a Complex Out-of-Order RISC-V processor implemented in SystemVerilog",
-    location: "UCLA | Los Angeles, CA",
-    description:
-      "A comprehensive RISC-V OoO Processor with multiple advanced features.",
-    logo: "https://p.ipic.vip/q1ysgx.png",
-    details:
-      "We designed and implemented a complex out-of-order RISC-V processor using SystemVerilog. The processor flow supports out-of-order execution, renaming, dispatching, reservation stations, and many other advanced features.",
   },
   {
     date: "Sep 2025 - Expected 2027",
