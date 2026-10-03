@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import TimelineDynamics from "@/components/experience/TimelineDynamics";
+import AwardsSection from "@/components/about/AwardsSection";
 import { useTheme } from "@/context/ThemeContext";
 import { educationData } from "@/data/educationData";
 import { FaGraduationCap, FaCalendarAlt, FaBook } from "react-icons/fa";
@@ -8,11 +9,11 @@ import { BsSearch } from "react-icons/bs";
 import { GiAchievement } from "react-icons/gi";
 
 const cardStyle = (isDarkMode) => `
-  p-6 rounded-lg
+  p-4 sm:p-6 rounded-2xl border border-[var(--surface-border)]
   ${
     isDarkMode
-      ? "bg-[#1a1f24] hover:bg-[#1f252c]"
-      : "bg-[#f0f0f0] hover:bg-[#e6e6e6]"
+      ? "bg-[#0f172a]"
+      : "bg-white"
   }
   ${
     isDarkMode
@@ -39,30 +40,29 @@ const TabDataContent = () => {
       id: "education",
       content: (
         <div className="flex flex-col items-center justify-center w-full max-w-2xl mx-auto px-4 sm:px-6">
-          <div className="relative group w-full flex justify-center mb-8">
-          <Image
-              src={
-                isDarkMode
-                  ? "/images/UCLA_Samueli_ECE_block_cmyk_rev.svg"
-                  : "/images/UCLA_Samueli_ECE_block_cmyk.svg"
-              }
-              alt="UCLA School of Engineering"
-            width={300}
-            height={300}
-              className="rounded-lg w-full max-w-[250px] sm:max-w-[300px] transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl"
-              priority
-            />
-          </div>
-
-          <div className="w-full space-y-4 sm:space-y-6" role="list">
+          <div className="grid w-full gap-8 sm:gap-10" role="list">
             {educationData.map((edu, index) => (
               <div
-                key={index}
+                key={edu.degree}
                 className={`${cardStyle(
                   isDarkMode
-                )} transform transition-all duration-300 hover:translate-x-2 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:transform-none`}
+                )}`}
                 role="listitem"
+                aria-labelledby={`degree-${index}`}
               >
+                <div className="mb-6 flex flex-col items-center gap-3 border-b border-[var(--surface-border)] pb-6 text-center">
+                  <Image
+                    src={isDarkMode && edu.darkLogo ? edu.darkLogo : edu.logo}
+                    alt={`${edu.institution} ${edu.darkLogo ? "School of Engineering logo" : "emblem"}`}
+                    width={edu.darkLogo ? 380 : 88}
+                    height={edu.darkLogo ? 90 : 88}
+                    className={edu.darkLogo ? "h-auto w-full max-w-[380px] object-contain" : "h-[88px] w-[88px] rounded-full bg-white object-contain"}
+                    sizes={edu.darkLogo ? "(max-width: 640px) 75vw, 380px" : "88px"}
+                  />
+                  {!edu.darkLogo && (
+                    <p className="text-lg font-semibold text-[var(--text-primary)]">{edu.institution}</p>
+                  )}
+                </div>
                 <div className="flex items-center gap-2 mb-2">
                   <FaGraduationCap
                     className={`text-xl ${
@@ -78,7 +78,7 @@ const TabDataContent = () => {
                   </h3>
                 </div>
 
-                <div className="flex justify-between items-center mb-4">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <FaCalendarAlt
                       className={`text-sm ${
@@ -152,10 +152,10 @@ const TabDataContent = () => {
                           course
                         ) : (
                           <div>
-                            <div className="flex justify-between items-center">
-                              <span>{course.name}</span>
+                            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                              <span className="min-w-0">{course.name}</span>
                               <span
-                                className={`text-xs font-medium ml-2 px-2 py-0.5 rounded flex items-center gap-1
+                                className={`w-fit text-xs font-medium px-2 py-0.5 rounded flex items-start gap-1 sm:max-w-[50%]
                                 ${
                                   isDarkMode
                                     ? "bg-[#58a6ff]/20 text-[#58a6ff]"
@@ -163,7 +163,7 @@ const TabDataContent = () => {
                                 }`}
                                 aria-label="Course achievement"
                               >
-                                <GiAchievement className="text-xs" />
+                                <GiAchievement className="mt-0.5 shrink-0 text-xs" />
                                 {course.achievement}
                               </span>
                             </div>
@@ -277,10 +277,10 @@ const TabDataContent = () => {
                             }`}
                           role="listitem"
                         >
-                          <div className="flex justify-between items-center">
+                          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                             <span className="font-medium">{exp.title}</span>
                             <span
-                              className={`text-xs font-medium ml-2 px-2 py-0.5 rounded
+                              className={`w-fit shrink-0 text-xs font-medium px-2 py-0.5 rounded
                               ${
                                 isDarkMode
                                   ? "bg-[#58a6ff]/20 text-[#58a6ff]"
@@ -349,16 +349,7 @@ const TabDataContent = () => {
       title: "Awards",
       id: "awards",
       content: (
-        <div className="flex flex-col justify-center items-center">
-          <Image src="/images/sysu.jpg" alt="sce" width={150} height={150} />
-          <ul
-            className={`list-disc pl-4 text-center mt-4
-                         ${isDarkMode ? "text-[#ADB7BE]" : "text-[#586e75]"}`}
-          >
-            <li>Second-class Scholarship for Academic Excellence of SYSU</li>
-            <li>Outstanding Undergraduate Thesis (School Level)</li>
-          </ul>
-        </div>
+        <AwardsSection />
       ),
     },
   ];

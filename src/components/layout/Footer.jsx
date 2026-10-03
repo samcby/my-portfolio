@@ -14,10 +14,9 @@ const Footer = () => {
                          : 'border-t-[#93a1a1] bg-[#e6eef8] text-[#586e75]'}`}>
       <div className="container mx-auto p-6 md:p-4 lg:p-5 flex flex-col md:flex-row justify-between items-center gap-4">
         {/* Logo */}
-        <div className={`transition-colors duration-300
-                        ${isDarkMode ? 'text-[#93a1a1]' : 'text-[#002b36]'}`}>
+        <Link href="/" aria-label="Sam Chen portfolio home" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#268bd2] focus-visible:ring-offset-4">
           <Logo isFooter={true} />
-        </div>
+        </Link>
         {/* Footer Text */}
         <p className={`text-sm text-center md:text-left transition-colors duration-300
                       ${isDarkMode ? 'text-[#839496]' : 'text-[#586e75]'}`}>

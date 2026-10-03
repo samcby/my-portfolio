@@ -1,5 +1,8 @@
 export const educationData = [
   {
+    institution: "University of California, Los Angeles",
+    logo: "/images/UCLA_Samueli_ECE_block_cmyk.svg",
+    darkLogo: "/images/UCLA_Samueli_ECE_block_cmyk_rev.svg",
     degree: "M.S. in Electrical and Computer Engineering",
     period: "09/2025 - Expected 2027",
     gpa: "4.0/4.0",
@@ -45,8 +48,25 @@ export const educationData = [
           "Achieved A+",
       },
     ],
+    researchExperience: [
+      {
+        title: "Pipeline-Level Control and Evaluation of a SpinalHDL-Based RISC-V Core",
+        supervisor: "Prof. Nader Sehatbakhsh",
+        period: "05/2026 - Present",
+        description: [
+          "Validating a SpinalHDL-generated RV32IM core through RTL simulation and FPGA bring-up on a Xilinx Arty Z7-20.",
+          "Debugging dependency and integration issues and developing pipeline-freeze control for stage-level and instruction-level performance evaluation.",
+          "Characterizing side-channel waveform detection across arithmetic, memory-access, and branch instructions and their combinations.",
+        ],
+        technologies: {
+          "Design Tools": ["SpinalHDL", "RISC-V RV32IM", "RTL Simulation", "Xilinx Arty Z7-20"],
+        },
+      },
+    ],
   },
   {
+    institution: "Sun Yat-sen University",
+    logo: "/images/sysu.jpg",
     degree: "B.E. in Microelectronics Science and Engineering",
     period: "09/2021 - 06/2025",
     gpa: "3.7/4.0",

@@ -63,13 +63,13 @@ const Navbar = () => {
         <Link
           href={"/"}
           aria-label="Sam Chen portfolio home"
-          className="text-xl md:text-4xl font-semibold transition-colors duration-300 text-[var(--color-text)]"
+          className="shrink-0 rounded-lg font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#268bd2] focus-visible:ring-offset-4"
         >
           <Logo />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-6">
+        <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
           {navLinks.map((link, index) => (
             <NavLink key={index} href={link.path} title={link.title} />
           ))}
@@ -78,7 +78,7 @@ const Navbar = () => {
         {/* 鍙充晶宸ュ叿鏍?*/}
         <div className="hidden md:flex items-center">
           {/* 绀句氦濯掍綋閾炬帴 */}
-          <div className="flex items-center gap-8 mr-6">
+          <div className="flex items-center gap-4 mr-4 lg:gap-8 lg:mr-6">
             <motion.a
               href="https://github.com/samcby"
               target="_blank"
