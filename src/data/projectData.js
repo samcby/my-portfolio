@@ -1,37 +1,41 @@
 const PROJECT_DATA = [
   {
     id: 1,
-    title: "Pipeline-Level Control and Evaluation of a SpinalHDL-Based RISC-V Core",
+    title: "Dataflow Pipeline in Vortex GPU",
     description:
-      "Validating a SpinalHDL-generated RV32IM core through RTL simulation and FPGA bring-up on a Xilinx Arty Z7-20, with pipeline-freeze control for instruction-level performance and side-channel waveform analysis.",
-    image: "",
-    tag: ["All", "COMPUTER ARCHITECTURE", "IC DESIGN"],
-    stack: ["SpinalHDL", "RISC-V RV32IM", "Xilinx Arty Z7-20", "RTL Simulation"],
+      "Compared four ways to run matrix multiplication and ReLU on a dual-core Vortex GPU. In a 16-tile SimX test at K = 256, warp specialization used 19.37% fewer cycles than kernel fusion.",
+    image: "/images/projects/vortex-dataflow.png",
+    imageAlt: "SimX cycles relative to kernel fusion for four GPU mappings at K = 64 and K = 256.",
+    diagram: true,
+    tag: ["All", "COMPUTER ARCHITECTURE", "HARDWARE ACC"],
+    stack: ["Vortex GPU", "SimX", "Verilator"],
     year: 2026,
-    startDate: "2026-05",
-    period: "May 2026 - Present",
-    ongoing: true,
+    startDate: "2026-10",
+    period: "Oct 2026 - Dec 2026",
+    ongoing: false,
     featured: true,
-    gitUrl: "",
-    linkLabel: "Project summary",
+    gitUrl: "https://github.com/samcby/dataflow-pipeline-in-vortex-gpu",
+    linkLabel: "View repository",
     previewUrl: "",
   },
   {
     id: 2,
-    title: "Design of a Complex Out-of-Order RISC-V Processor",
+    title: "HAPEX: Hardware-Aware QoR Prediction for High-Level Synthesis",
     description:
-      "Designing and implementing a complex out-of-order RISC-V processor in SystemVerilog with renaming, dispatch, reservation stations, and advanced execution flow support.",
-    image: "/images/projects/OoO.png",
-    tag: ["All", "COMPUTER ARCHITECTURE"],
-    stack: ["SystemVerilog", "RISC-V", "Out-of-Order Execution"],
-    year: 2025,
-    startDate: "2025-09",
-    period: "Sep 2025 - Present",
-    ongoing: true,
+      "Co-developed models that predict latency, initiation interval, and FPGA resource use from C/C++ code, synthesis directives, and device features. The models work with or without a program graph.",
+    image: "/images/projects/hapex.png",
+    imageAlt: "HAPEX-Z combines predictions from RankReg, DistNet, and an optional graph neural network.",
+    diagram: true,
+    tag: ["All", "MACHINE LEARNING", "EDA", "IC DESIGN"],
+    stack: ["HLS", "Graph Neural Networks", "Few-Shot Learning"],
+    year: 2026,
+    startDate: "2026-10",
+    period: "Oct 2026 - Dec 2026",
+    ongoing: false,
     featured: true,
-    gitUrl: "https://github.com/samcby/Out-of-Order-RISC-V-CPU-Design",
-    linkLabel: "View repository",
-    previewUrl: "/",
+    privateRepo: true,
+    gitUrl: "",
+    previewUrl: "",
   },
   {
     id: 3,
@@ -49,6 +53,40 @@ const PROJECT_DATA = [
   },
   {
     id: 4,
+    title: "Design of a Complex Out-of-Order RISC-V Processor",
+    description:
+      "Designed and implemented an out-of-order RISC-V processor in SystemVerilog with register renaming, instruction dispatch, and reservation stations.",
+    image: "/images/projects/OoO.png",
+    tag: ["All", "COMPUTER ARCHITECTURE"],
+    stack: ["SystemVerilog", "RISC-V", "Out-of-Order Execution"],
+    year: 2026,
+    startDate: "2025-09",
+    period: "Sep 2025 - Oct 2026",
+    ongoing: false,
+    featured: true,
+    gitUrl: "https://github.com/samcby/Out-of-Order-RISC-V-CPU-Design",
+    linkLabel: "View repository",
+    previewUrl: "/",
+  },
+  {
+    id: 5,
+    title: "Pipeline-Level Control and Evaluation of a SpinalHDL-Based RISC-V Core",
+    description:
+      "Validated a SpinalHDL-generated RV32IM core in RTL simulation and on a Xilinx Arty Z7-20. Built a pipeline-freeze mechanism to study instruction timing and side-channel waveforms.",
+    image: "",
+    tag: ["All", "COMPUTER ARCHITECTURE", "IC DESIGN"],
+    stack: ["SpinalHDL", "RISC-V RV32IM", "Xilinx Arty Z7-20", "RTL Simulation"],
+    year: 2026,
+    startDate: "2026-05",
+    period: "May 2026 - Sep 2026",
+    ongoing: false,
+    featured: false,
+    gitUrl: "",
+    linkLabel: "Project summary",
+    previewUrl: "",
+  },
+  {
+    id: 6,
     title: "Microbenchmark Analysis with gem5",
     description:
       "Analyzed how out-of-order execution, issue width, cache hierarchy, and clock frequency influence performance across a set of microbenchmarks in gem5.",
@@ -62,7 +100,7 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 5,
+    id: 7,
     title: "M4 Accelerator in gem5 x86",
     description:
       "Extended gem5's x86 ISA with a custom 4x4 tile matrix-multiplication accelerator, including custom instructions, timing-aware memory behavior, and a benchmark for tiled GEMM.",
@@ -76,7 +114,7 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 6,
+    id: 8,
     title: "LRU Approximations and Thrash-Resistant Cache Policies in gem5",
     description:
       "Implemented NMRU in gem5 and evaluated lightweight LRU approximations and thrash-resistant cache policies on SPEC CPU2017 and synthetic streaming workloads.",
@@ -90,7 +128,7 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 7,
+    id: 9,
     title: "Decoding QWERTY Keystrokes from sEMG",
     description:
       "Studied character-level text decoding from forearm sEMG signals by comparing multiple model families and data ablations on Meta's emg2qwerty setup.",
@@ -104,7 +142,7 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 8,
+    id: 10,
     title: "Accelerating Sparse Kernels via Near-Data Processing in gem5",
     description:
       "Built a minimal processing-in-memory mechanism in gem5 to offload sparse accumulation updates and measured its performance and data-movement tradeoffs against a CPU baseline.",
@@ -119,7 +157,7 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 9,
+    id: 11,
     title: "AI Generation for Analog and Mixed-Signal Circuits",
     description:
       "Used LLMs and Bayesian optimization to design and optimize analog circuits such as op-amps and ADCs. The work was co-authored into a paper accepted by ACM TODAES.",
@@ -133,7 +171,7 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 10,
+    id: 12,
     title: "Benchmarking LLMs for AMS Circuits",
     description:
       "Built a comprehensive benchmark and evaluation system for analog and mixed-signal reasoning by systematically organizing textbook-level chip design knowledge and research tasks.",
@@ -148,7 +186,7 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 11,
+    id: 13,
     title: "Accelerating Diffusion Channel Decoding",
     description:
       "Applied diffusion models and Transformers to channel decoding, combining distillation and dynamic compression to improve performance while reducing complexity.",
@@ -162,7 +200,7 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 12,
+    id: 14,
     title: "Intelligent Control Chip Based on Robei EDA",
     description:
       "Designed a robot control system with Robei EDA tools and FPGA hardware, enabling gripping, transfer, motion, obstacle avoidance, terrain traversal, and remote control.",
@@ -176,21 +214,23 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 13,
+    id: 15,
     title: "Two-Dimensional Materials and Luminescence Research",
     description:
       "Led a team studying luminescence in two-dimensional materials and co-authored a paper based on the project's results.",
     image: "/images/projects/materials.png",
     tag: ["All", "IC DESIGN"],
     stack: ["Materials Research", "Optoelectronics", "Team Leadership"],
-    year: 2023,
+    year: 2024,
+    startDate: "2023-07",
+    period: "Jul 2023 - Jan 2024",
     featured: false,
     gitUrl: "",
     linkLabel: "Project summary",
     previewUrl: "/",
   },
   {
-    id: 14,
+    id: 16,
     title: "Optimization of a 4-bit Absolute Value Detector",
     description:
       "Reconstructed the carry block and optimized transistor sizing and supply voltage, reducing power consumption by 68.16% while preserving speed requirements.",
@@ -204,7 +244,7 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 15,
+    id: 17,
     title: "CNN Hardware Acceleration on FPGA",
     description:
       "Implemented CNN acceleration in Python and Verilog on the EGO1 FPGA with hierarchical channel parallelism and custom I/O buffering for efficient deployment.",
@@ -219,7 +259,7 @@ const PROJECT_DATA = [
     previewUrl: "/",
   },
   {
-    id: 16,
+    id: 18,
     title: "Single-Cycle RISC-V CPU Design",
     description:
       "Built a single-cycle RISC-V CPU in C++ implementing the core instruction path, registers, memory, and control logic for the proposed ISA.",

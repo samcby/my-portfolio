@@ -1,23 +1,23 @@
 const TIMELINE_ITEMS = [
   {
-    date: "May 2026 - Present",
-    title: "Pipeline-Level Control and Evaluation of a SpinalHDL-Based RISC-V Core",
+    date: "Oct 2026 - Dec 2026",
+    title: "Dataflow Pipeline in Vortex GPU",
     location: "UCLA | Los Angeles, CA",
     description:
-      "Validating a SpinalHDL-generated RV32IM core and developing pipeline-freeze control for instruction-level performance and side-channel waveform analysis.",
+      "Evaluated when overlapping data loads, matrix multiplication, and ReLU on a dual-core Vortex GPU outperforms kernel fusion.",
     logo: "https://p.ipic.vip/q1ysgx.png",
     details:
-      "This ongoing UCLA project validates a SpinalHDL-generated RV32IM core through RTL simulation and FPGA bring-up on a Xilinx Arty Z7-20. Work includes debugging dependency and integration issues and developing a pipeline-freeze mechanism for stage-level control. The mechanism is used to characterize instruction-level performance and side-channel waveform detection across arithmetic, memory-access, and branch instructions and their combinations.",
+      "Extended the Vortex kernel management unit in SimX and RTL to place thread blocks on specific cores. Compared separate kernels, fusion, intra-core warp specialization, and a cross-core pipeline against a CPU reference. In 16-tile SimX tests, warp specialization used 19.37% fewer cycles than fusion at K = 256 and 27.72% more at K = 64. RTL simulation exposed the cost of L2 cache flushes in the cross-core pipeline.",
   },
   {
-    date: "Sep 2025 - Present",
-    title: "Design of a Complex Out-of-Order RISC-V processor implemented in SystemVerilog",
+    date: "Oct 2026 - Dec 2026",
+    title: "HAPEX: Hardware-Aware QoR Prediction for High-Level Synthesis",
     location: "UCLA | Los Angeles, CA",
     description:
-      "Developing a comprehensive out-of-order RISC-V processor in SystemVerilog with renaming, dispatch, reservation stations, and advanced execution features.",
+      "Built zero-shot and five-shot models to rank FPGA design variants by predicted performance and resource use before synthesis.",
     logo: "https://p.ipic.vip/q1ysgx.png",
     details:
-      "This ongoing UCLA project designs and implements a complex out-of-order RISC-V processor in SystemVerilog. The processor supports out-of-order execution, register renaming, dispatch, reservation stations, and advanced execution flow, with development continuing since September 2025.",
+      "HAPEX-Z predicts quality of results (QoR) from source code, HLS directives, device features, and optional program graphs. HAPEX-F also uses five measured variants of the same design. On matched public validation queries with program graphs, Kendall's tau-b rose from 0.187 (HARP) to 0.292 (HAPEX-Z) and from 0.263 (Iceberg) to 0.344 (HAPEX-F). Private repository.",
   },
   {
     date: "Jan 2026 - Dec 2026",
@@ -28,6 +28,26 @@ const TIMELINE_ITEMS = [
     logo: "https://p.ipic.vip/q1ysgx.png",
     details:
       "This ongoing UCLA tape-out project implements a resource-conscious CNN NPU for MNIST digit recognition in a TSMC 180 nm flow, covering algorithm mapping, SystemVerilog RTL, verification, Cadence Genus synthesis, Innovus place-and-route, and Calibre DRC/LVS. The design uses a command-streaming interface and is being developed toward full course tape-out completion while balancing physical constraints, timing, and verification coverage.",
+  },
+  {
+    date: "Sep 2025 - Oct 2026",
+    title: "Design of a Complex Out-of-Order RISC-V processor implemented in SystemVerilog",
+    location: "UCLA | Los Angeles, CA",
+    description:
+      "Designed and implemented an out-of-order RISC-V processor in SystemVerilog with register renaming, instruction dispatch, and reservation stations.",
+    logo: "https://p.ipic.vip/q1ysgx.png",
+    details:
+      "Implemented register renaming to remove false dependencies between instructions. The dispatch logic sends instructions to reservation stations, where they wait for operands so that independent instructions can execute out of program order.",
+  },
+  {
+    date: "May 2026 - Sep 2026",
+    title: "Pipeline-Level Control and Evaluation of a SpinalHDL-Based RISC-V Core",
+    location: "UCLA | Los Angeles, CA",
+    description:
+      "Validated a SpinalHDL-generated RV32IM core and built pipeline-freeze control to study instruction timing and side-channel waveforms.",
+    logo: "https://p.ipic.vip/q1ysgx.png",
+    details:
+      "Validated the core in RTL simulation and on a Xilinx Arty Z7-20 FPGA. Debugged dependency and integration issues and developed a mechanism to freeze individual pipeline stages. Used it to examine side-channel waveforms for arithmetic, memory-access, and branch instructions, both individually and in combination.",
   },
   {
     date: "Jan 2026 - Mar 2026",

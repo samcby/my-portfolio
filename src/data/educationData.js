@@ -52,11 +52,11 @@ export const educationData = [
       {
         title: "Pipeline-Level Control and Evaluation of a SpinalHDL-Based RISC-V Core",
         supervisor: "Prof. Nader Sehatbakhsh",
-        period: "05/2026 - Present",
+        period: "05/2026 - 09/2026",
         description: [
-          "Validating a SpinalHDL-generated RV32IM core through RTL simulation and FPGA bring-up on a Xilinx Arty Z7-20.",
-          "Debugging dependency and integration issues and developing pipeline-freeze control for stage-level and instruction-level performance evaluation.",
-          "Characterizing side-channel waveform detection across arithmetic, memory-access, and branch instructions and their combinations.",
+          "Validated a SpinalHDL-generated RV32IM core through RTL simulation and FPGA bring-up on a Xilinx Arty Z7-20.",
+          "Debugged dependency and integration issues and developed pipeline-freeze control for stage-level and instruction-level performance evaluation.",
+          "Characterized side-channel waveform detection across arithmetic, memory-access, and branch instructions and their combinations.",
         ],
         technologies: {
           "Design Tools": ["SpinalHDL", "RISC-V RV32IM", "RTL Simulation", "Xilinx Arty Z7-20"],
@@ -111,7 +111,7 @@ export const educationData = [
       {
         title: "Research Assistant - Research on Two-dimensional Materials and Luminescence",
         supervisor: "Prof. Shasha Li",
-        period: "10/2022 - 01/2023",
+        period: "07/2023 - 01/2024",
         description: [
           "Read extensive literature about the two-dimensional materials and luminescence",
           "Gave presentations in the group about influential works",

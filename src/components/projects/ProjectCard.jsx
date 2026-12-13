@@ -1,14 +1,29 @@
 "use client";
 import React, { memo } from "react";
-import { ArrowTopRightOnSquareIcon, CodeBracketIcon } from "@heroicons/react/24/outline";
+import { ArrowTopRightOnSquareIcon, CodeBracketIcon, LockClosedIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "@/context/ThemeContext";
 
 const ProjectCard = memo(
-  ({ imgUrl, title, description, gitUrl, previewUrl, tag = [], year, period, featured, stack = [], linkLabel }) => {
+  ({
+    imgUrl,
+    imageAlt,
+    diagram = false,
+    title,
+    description,
+    gitUrl,
+    privateRepo = false,
+    previewUrl,
+    tag = [],
+    year,
+    period,
+    featured,
+    stack = [],
+    linkLabel,
+  }) => {
     const { isDarkMode } = useTheme();
-    const visibleTags = tag.filter((item) => item !== "All").slice(0, 2);
+    const visibleTags = tag.filter((item) => item !== "All");
     const hasPreview = previewUrl && previewUrl !== "/";
 
     return (
@@ -23,9 +38,13 @@ const ProjectCard = memo(
           {imgUrl ? (
             <Image
               src={imgUrl}
-              alt={title}
+              alt={imageAlt || title}
               fill
-              className="object-cover transition-transform duration-500 hover:scale-105"
+              className={
+                diagram
+                  ? "bg-white object-contain px-3 pb-3 pt-12"
+                  : "object-cover transition-transform duration-500 hover:scale-105"
+              }
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               quality={80}
             />
@@ -96,7 +115,7 @@ const ProjectCard = memo(
           </div>
 
           <div className="mt-5 flex flex-wrap gap-3">
-            {gitUrl ? (
+            {gitUrl && !privateRepo ? (
               <Link
                 href={gitUrl}
                 target="_blank"
@@ -112,7 +131,14 @@ const ProjectCard = memo(
                   isDarkMode ? "bg-[#002b36] text-[#93a1a1]" : "bg-white text-[#586e75]"
                 }`}
               >
-                Details available on request
+                {privateRepo ? (
+                  <>
+                    <LockClosedIcon className="mr-2 h-4 w-4" aria-hidden="true" />
+                    Private repository
+                  </>
+                ) : (
+                  "Details available on request"
+                )}
               </span>
             )}
 
