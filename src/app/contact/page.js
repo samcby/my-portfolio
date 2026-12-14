@@ -12,9 +12,7 @@ export default function ContactPage() {
   return (
     <PageContainer>
       <PageTitle title="Contact Me" />
-      <div className="container mx-auto px-4">
-        <EmailSection />
-      </div>
+      <EmailSection />
     </PageContainer>
   );
 }

@@ -57,16 +57,8 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.add("theme-transition");
     root.classList.toggle("dark", isDarkMode);
     root.classList.toggle("light", !isDarkMode);
-    root.style.colorScheme = isDarkMode ? "dark" : "light";
-
-    const timeout = window.setTimeout(() => {
-      root.classList.remove("theme-transition");
-    }, 300);
-
-    return () => window.clearTimeout(timeout);
   }, [isDarkMode]);
 
   const toggleTheme = () => {

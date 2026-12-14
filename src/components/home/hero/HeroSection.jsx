@@ -1,26 +1,14 @@
-"use client";
-import React from "react";
-import { useTheme } from "@/context/ThemeContext";
-import HeroTextContent from "./HeroTextContent";
 import HeroModel from "./HeroModel";
+import ChipIllustration from "./ChipIllustration";
+import HeroTextContent from "./HeroTextContent";
 
-const HeroSection = () => {
-  const { isDarkMode } = useTheme();
-
+export default function HeroSection() {
   return (
-    <section
-      className={`rounded-[2rem] border px-4 py-8 shadow-sm sm:px-6 sm:py-10 lg:px-10 ${
-        isDarkMode
-          ? "border-[#243240] bg-[#0f172a]"
-          : "border-[#d8e2eb] bg-[#f8fafc]"
-      }`}
-    >
-      <div className="mx-auto grid max-w-5xl grid-cols-1 place-items-center gap-8 sm:grid-cols-12">
+    <section className="rule border-b bg-gradient-to-r from-[var(--page-bg)] to-[var(--surface-bg)]">
+      <div className="wrap grid items-center gap-5 pb-6 pt-12 sm:grid-cols-[1.05fr_1fr] sm:gap-2 sm:py-10 lg:py-11">
         <HeroTextContent />
-        <HeroModel />
+        <HeroModel illustration={<ChipIllustration />} />
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}

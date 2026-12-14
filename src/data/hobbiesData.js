@@ -1,5 +1,13 @@
 const HOBBIES = [
   {
+    id: "travel",
+    title: "Travel",
+    description: "I love discovering new places, landscapes, food, and the small details that make a city memorable.",
+    image: "/images/travel.jpg",
+    position: "50% 63%",
+    imageAlt: "Mountain and lake scenery from a trip",
+  },
+  {
     id: "videography",
     title: "Videography",
     description: "I enjoy filming everyday moments and turning them into stories worth revisiting.",
@@ -21,14 +29,6 @@ const HOBBIES = [
     imageAlt: "Artwork from a favorite game",
   },
   {
-    id: "travel",
-    title: "Travel",
-    description: "I love discovering new places, landscapes, food, and the small details that make a city memorable.",
-    image: "/images/travel.jpg",
-    imageAlt: "Mountain and lake scenery from a trip",
-    featured: true,
-  },
-  {
     id: "personal-media",
     title: "Personal Media",
     description: "I experiment with publishing short videos and writing about life, technology, and the things I learn.",
@@ -38,7 +38,6 @@ const HOBBIES = [
       { label: "Bilibili", href: "https://b23.tv/9rOArHI" },
       { label: "Rednote ID: 2750967319" },
     ],
-    featured: true,
   },
   {
     id: "movies",

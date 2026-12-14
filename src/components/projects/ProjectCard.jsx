@@ -1,169 +1,99 @@
-"use client";
-import React, { memo } from "react";
-import { ArrowTopRightOnSquareIcon, CodeBracketIcon, LockClosedIcon } from "@heroicons/react/24/outline";
-import Link from "next/link";
+import { useState } from "react";
 import Image from "next/image";
-import { useTheme } from "@/context/ThemeContext";
+import { ArrowUpRightIcon, ArrowsPointingOutIcon, LockClosedIcon, StarIcon } from "@heroicons/react/24/outline";
+import Dialog from "@/components/ui/Dialog";
+import ProjectDiagram from "./ProjectDiagram";
 
-const ProjectCard = memo(
-  ({
-    imgUrl,
-    imageAlt,
-    diagram = false,
-    title,
-    description,
-    gitUrl,
-    privateRepo = false,
-    previewUrl,
-    tag = [],
-    year,
-    period,
-    featured,
-    stack = [],
-    linkLabel,
-  }) => {
-    const { isDarkMode } = useTheme();
-    const visibleTags = tag.filter((item) => item !== "All");
-    const hasPreview = previewUrl && previewUrl !== "/";
+export default function ProjectCard({ project, compact }) {
+  const {
+    image, imageAlt, title, description, gitUrl, privateRepo, previewUrl,
+    tag, year, period, featured, stack, linkLabel,
+  } = project;
+  const [expanded, setExpanded] = useState(false);
+  const areas = tag.filter((name) => name !== "All");
+  const hasPreview = previewUrl && previewUrl !== "/";
 
-    return (
-      <article
-        className={`flex h-full min-h-[430px] flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${
-          isDarkMode
-            ? "border-[#586e75] bg-[#073642]"
-            : "border-[#93a1a1] bg-[#e6eef8]"
-        }`}
-      >
-        <div className="relative h-52 overflow-hidden">
-          {imgUrl ? (
+  return (
+    <article className="rule flex h-full flex-col overflow-hidden rounded-xl border bg-[var(--page-bg)]">
+      <div className="rule relative aspect-[2/1] border-b">
+        {image ? (
+          <button
+            type="button"
+            className="group absolute inset-0 block w-full cursor-zoom-in overflow-hidden bg-white focus-visible:-outline-offset-4"
+            aria-label={`Enlarge image for ${title}`}
+            aria-haspopup="dialog"
+            onClick={() => setExpanded(true)}
+          >
             <Image
-              src={imgUrl}
+              src={image}
               alt={imageAlt || title}
               fill
-              className={
-                diagram
-                  ? "bg-white object-contain px-3 pb-3 pt-12"
-                  : "object-cover transition-transform duration-500 hover:scale-105"
-              }
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              quality={80}
+              className={project.diagram ? "object-contain p-3" : "object-contain"}
+              sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 390px"
             />
-          ) : (
-            <div
-              className={`flex h-full w-full items-center justify-center text-center text-sm font-medium ${
-                isDarkMode
-                  ? "bg-gradient-to-br from-[#002b36] via-[#073642] to-[#0f172a] text-[#d3e4ea]"
-                  : "bg-gradient-to-br from-white via-[#f8fbff] to-[#eef4fb] text-[#35505c]"
-              }`}
-            >
-              Image coming soon
-            </div>
-          )}
-          <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
-            {featured ? (
-              <span className="rounded-full bg-[#268bd2] px-3 py-1 text-xs font-semibold text-white">
-                Featured
-              </span>
-            ) : (
-              <span />
-            )}
-            <span
-              className={`rounded-full px-3 py-1 text-xs font-medium ${
-                isDarkMode ? "bg-[#002b36]/85 text-[#fdf6e3]" : "bg-white/85 text-[#002b36]"
-              }`}
-            >
-              {period || year}
+            <span className="absolute bottom-2 right-2 rounded-md bg-slate-900/75 p-1.5 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <ArrowsPointingOutIcon className="size-4" />
             </span>
-          </div>
-        </div>
-
-        <div className="flex flex-1 flex-col p-5">
-          <div className="mb-3 flex flex-wrap gap-2">
-            {visibleTags.map((item) => (
-              <span
-                key={item}
-                className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
-                  isDarkMode
-                    ? "border-[#586e75] text-[#93a1a1]"
-                    : "border-[#93a1a1] text-[#586e75]"
-                }`}
-              >
-                {item}
+          </button>
+        ) : (
+          <ProjectDiagram memory={stack.includes("Near-Data Processing")} />
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5 lg:p-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="eyebrow text-[0.72rem] tracking-normal">
+            {areas.map((area, index) => (
+              <span key={area} className="inline-block">
+                {index > 0 && <span aria-hidden="true" className="mx-1.5 opacity-60">/</span>}
+                {area}
               </span>
             ))}
-          </div>
-
-          <h3 className={`mb-3 text-xl font-semibold ${isDarkMode ? "text-white" : "text-[#002b36]"}`}>
-            {title}
-          </h3>
-
-          <p className={`flex-1 text-sm leading-6 ${isDarkMode ? "text-[#93a1a1]" : "text-[#586e75]"}`}>
-            {description}
           </p>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            {stack.slice(0, 3).map((item) => (
-              <span
-                key={item}
-                className={`rounded-full px-2.5 py-1 text-xs ${
-                  isDarkMode ? "bg-[#002b36] text-[#d3e4ea]" : "bg-white text-[#35505c]"
-                }`}
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-5 flex flex-wrap gap-3">
-            {gitUrl && !privateRepo ? (
-              <Link
-                href={gitUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#268bd2] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2aa198]"
-              >
-                <CodeBracketIcon className="h-4 w-4" />
-                {linkLabel || "View details"}
-              </Link>
-            ) : (
-              <span
-                className={`inline-flex items-center rounded-full px-4 py-2 text-sm ${
-                  isDarkMode ? "bg-[#002b36] text-[#93a1a1]" : "bg-white text-[#586e75]"
-                }`}
-              >
-                {privateRepo ? (
-                  <>
-                    <LockClosedIcon className="mr-2 h-4 w-4" aria-hidden="true" />
-                    Private repository
-                  </>
-                ) : (
-                  "Details available on request"
-                )}
-              </span>
-            )}
-
-            {hasPreview ? (
-              <Link
-                href={previewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                  isDarkMode
-                    ? "border-[#586e75] text-[#fdf6e3] hover:border-[#2aa198] hover:text-[#2aa198]"
-                    : "border-[#268bd2] text-[#002b36] hover:border-[#2aa198] hover:text-[#2aa198]"
-                }`}
-              >
-                <ArrowTopRightOnSquareIcon className="h-4 w-4" />
-                Live preview
-              </Link>
-            ) : null}
-          </div>
+          {featured && !compact && (
+            <span className="quiet inline-flex items-center gap-1 text-xs">
+              <StarIcon className="accent size-3.5 fill-current" /> Featured
+            </span>
+          )}
         </div>
-      </article>
-    );
-  }
-);
-
-ProjectCard.displayName = "ProjectCard";
-
-export default ProjectCard;
+        <h3 className="text-[1.32rem] leading-[1.28]">{title}</h3>
+        <p className="muted mt-3 flex-1 text-[0.92rem] leading-6">{description}</p>
+        <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-1.5 text-xs">
+          {stack.map((name) => (
+            <li key={name} className="muted rounded bg-[var(--surface-bg)] px-2 py-1">{name}</li>
+          ))}
+        </ul>
+        <div className="rule quiet mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t pt-4 text-[0.8rem]">
+          <span className="tabular-nums">{period || year}</span>
+          {gitUrl && !privateRepo ? (
+            <a href={gitUrl} target="_blank" rel="noopener noreferrer" className="text-link gap-1 text-[0.83rem]">
+              {linkLabel || "View details"} <ArrowUpRightIcon className="size-4" />
+            </a>
+          ) : privateRepo ? (
+            <span className="inline-flex items-center gap-1"><LockClosedIcon className="size-4" /> Private repository</span>
+          ) : (
+            <span>Details available on request</span>
+          )}
+          {hasPreview && (
+            <a href={previewUrl} target="_blank" rel="noopener noreferrer" className="text-link text-sm">
+              Live preview <ArrowUpRightIcon className="size-4" />
+            </a>
+          )}
+        </div>
+      </div>
+      {expanded && (
+        <Dialog title={title} onClose={() => setExpanded(false)} wide>
+          <a href={image} target="_blank" rel="noopener noreferrer" className="block cursor-zoom-in" aria-label="Open original image in a new tab">
+            <Image
+              src={image}
+              alt={imageAlt || title}
+              width={960}
+              height={540}
+              unoptimized
+              className="mx-auto h-auto max-h-[68dvh] w-auto object-contain"
+            />
+          </a>
+        </Dialog>
+      )}
+    </article>
+  );
+}

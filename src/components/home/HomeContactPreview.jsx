@@ -1,40 +1,25 @@
 import Link from "next/link";
+import { ArrowRightIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
 
-const HomeContactPreview = () => {
+export default function HomeContactPreview() {
   return (
-    <section className="mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-[var(--surface-border)] bg-[var(--surface-bg)]">
-      <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center lg:p-10">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#268bd2]">
-            Research, internships, and collaboration
-          </p>
-          <h3 className="mt-3 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-            Have an interesting hardware problem?
-          </h3>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--text-secondary)]">
-            I am happy to discuss IC design, computer architecture, EDA,
-            hardware acceleration, research opportunities, and engineering
-            internships.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center rounded-full bg-[#268bd2] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#2aa198] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#268bd2] focus-visible:ring-offset-2"
-          >
-            Send a message
-          </Link>
-          <a
-            href="mailto:samchenbingyu@gmail.com"
-            className="inline-flex items-center justify-center rounded-full border border-[var(--surface-border)] px-6 py-3 font-semibold text-[var(--text-primary)] transition-colors hover:border-[#2aa198] hover:text-[#2aa198] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#268bd2] focus-visible:ring-offset-2"
-          >
-            Email directly
-          </a>
-        </div>
+    <section className="rule flex flex-col justify-between gap-7 border-t py-14 md:flex-row md:items-center lg:py-20">
+      <div className="max-w-xl">
+        <p className="eyebrow mb-4">Contact me</p>
+        <h2 className="section-title">Have an interesting hardware problem?</h2>
+        <p className="muted mt-4 leading-7">
+          I&apos;m happy to discuss research collaborations and engineering internships
+          in IC design, computer architecture, EDA, and hardware acceleration.
+        </p>
+      </div>
+      <div className="flex shrink-0 flex-col items-start gap-5 md:items-end">
+        <Link href="/contact" className="action">
+          Send a message <ArrowRightIcon className="size-4" />
+        </Link>
+        <a href="mailto:samchenbingyu@gmail.com" className="text-link">
+          <EnvelopeIcon className="size-5" /> samchenbingyu@gmail.com
+        </a>
       </div>
     </section>
   );
-};
-
-export default HomeContactPreview;
+}

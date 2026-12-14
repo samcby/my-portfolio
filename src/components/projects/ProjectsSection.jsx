@@ -1,48 +1,37 @@
 "use client";
-import React, { useDeferredValue, useMemo, useState } from "react";
-import Link from "next/link";
-import ProjectCard from "@/components/projects/ProjectCard";
-import ProjectTag from "@/components/projects/ProjectTag";
-import PROJECT_DATA from "@/data/projectData";
-import { useTheme } from "@/context/ThemeContext";
 
-const SORT_OPTIONS = {
-  featured: "Featured first",
-  newest: "Newest first",
-  alphabetical: "A-Z",
+import { useDeferredValue, useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRightIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import ProjectCard from "./ProjectCard";
+import PROJECT_DATA from "@/data/projectData";
+
+const tagOptions = [...new Set(PROJECT_DATA.flatMap((project) => project.tag))];
+const featuredCount = PROJECT_DATA.filter((project) => project.featured).length;
+
+const tagLabels = {
+  "IC DESIGN": "IC Design",
+  "COMPUTER ARCHITECTURE": "Computer Architecture",
+  "MACHINE LEARNING": "Machine Learning",
+  "HARDWARE ACC": "Hardware Acceleration",
+  EMBEDDED: "Embedded",
 };
 
-const ProjectsSection = ({ compact = false }) => {
+export default function ProjectsSection({ compact = false }) {
   const [tag, setTag] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState(compact ? "featured" : "newest");
   const deferredSearchTerm = useDeferredValue(searchTerm);
-  const { isDarkMode } = useTheme();
-
-  const tagOptions = useMemo(
-    () => [
-      "All",
-      ...new Set(PROJECT_DATA.flatMap((project) => project.tag.filter((item) => item !== "All"))),
-    ],
-    []
-  );
-
-  const stats = useMemo(() => {
-    return {
-      total: PROJECT_DATA.length,
-      featured: PROJECT_DATA.filter((project) => project.featured).length,
-      areas: new Set(
-        PROJECT_DATA.flatMap((project) => project.tag.filter((item) => item !== "All"))
-      ).size,
-    };
-  }, []);
 
   const filteredProjects = useMemo(() => {
     const normalizedSearch = deferredSearchTerm.trim().toLowerCase();
 
-    let projects = PROJECT_DATA.filter((project) => {
+    const projects = PROJECT_DATA.filter((project) => {
       const matchesTag = tag === "All" || project.tag.includes(tag);
-      const haystack = [project.title, project.description, project.year, project.period || "", ...(project.stack || []), ...(project.tag || [])]
+      const haystack = [
+        project.title, project.description, project.year, project.period,
+        ...project.stack, ...project.tag, ...project.tag.map((item) => tagLabels[item]),
+      ]
         .join(" ")
         .toLowerCase();
       const matchesSearch = normalizedSearch === "" || haystack.includes(normalizedSearch);
@@ -50,7 +39,7 @@ const ProjectsSection = ({ compact = false }) => {
       return matchesTag && matchesSearch;
     });
 
-    projects = [...projects].sort((a, b) => {
+    projects.sort((a, b) => {
       if (sortBy === "alphabetical") {
         return a.title.localeCompare(b.title);
       }
@@ -79,124 +68,118 @@ const ProjectsSection = ({ compact = false }) => {
     return projects;
   }, [compact, deferredSearchTerm, sortBy, tag]);
 
-  return (
-    <section id="projects" className="flex flex-col items-center">
-      <div className="grid w-full max-w-[1200px] grid-cols-3 gap-2 sm:gap-4">
-        {[
-          { label: "Projects", value: stats.total },
-          { label: "Featured", value: stats.featured },
-          { label: "Focus Areas", value: stats.areas },
-        ].map((item) => (
-          <div
-            key={item.label}
-            className={`rounded-2xl border px-3 py-3 sm:px-5 sm:py-4 ${
-              isDarkMode ? "border-[#586e75] bg-[#073642]" : "border-[#93a1a1] bg-[#e6eef8]"
-            }`}
-          >
-            <p className={`text-xs sm:text-sm ${isDarkMode ? "text-[#93a1a1]" : "text-[#586e75]"}`}>{item.label}</p>
-            <p className={`mt-1 text-xl font-bold sm:mt-2 sm:text-3xl ${isDarkMode ? "text-white" : "text-[#002b36]"}`}>{item.value}</p>
-          </div>
-        ))}
-      </div>
+  function reset() {
+    setSearchTerm("");
+    setTag("All");
+  }
 
-      {!compact ? (
-        <div className="mt-8 flex w-full max-w-[1200px] flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex-1">
-            <label htmlFor="project-search" className="sr-only">
-              Search projects
-            </label>
-            <input
-              id="project-search"
-              type="search"
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Search by title, skill, or topic"
-              aria-describedby="project-results"
-              className={`w-full rounded-2xl border px-4 py-3 text-sm outline-none transition-colors ${
-                isDarkMode
-                  ? "border-[#586e75] bg-[#073642] text-[#fdf6e3] placeholder-[#93a1a1]"
-                  : "border-[#93a1a1] bg-[#e6eef8] text-[#002b36] placeholder-[#586e75]"
-              }`}
-            />
+  const categorySelect = (
+    <select
+      aria-label="Filter projects by focus area"
+      value={tag}
+      onChange={(event) => setTag(event.target.value)}
+      className={compact
+        ? "field w-auto max-w-full py-2 pl-3 text-sm"
+        : "field min-w-0 flex-1 px-2 text-sm sm:hidden"}
+    >
+      {tagOptions.map((item) => (
+        <option key={item} value={item}>
+          {item === "All" ? "All areas" : tagLabels[item] || item}
+        </option>
+      ))}
+    </select>
+  );
+
+  return (
+    <section id="projects" className={compact ? "pb-14 pt-12 lg:pb-20 lg:pt-14" : ""}>
+      {compact ? (
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="section-title">
+            {filteredProjects.some((project) => !project.featured) ? "Projects" : "Featured Projects"}
+          </h2>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            {categorySelect}
+            <Link className="text-link text-sm" href="/projects">
+              View all {PROJECT_DATA.length} projects <ArrowRightIcon className="size-4" strokeWidth={2} />
+            </Link>
           </div>
-          <div className="lg:w-[220px]">
-            <label htmlFor="project-sort" className="sr-only">
-              Sort projects
-            </label>
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h1 className="page-heading">My Projects</h1>
+            <p className="muted text-sm tabular-nums sm:text-base">
+              {PROJECT_DATA.length} projects &middot; {featuredCount} featured &middot; {tagOptions.length - 1} focus areas
+            </p>
+          </div>
+          <div className="mb-5 mt-6 flex flex-wrap gap-3 sm:mt-8">
+            <div className="relative w-full sm:flex-1">
+              <label htmlFor="project-search" className="sr-only">Search projects</label>
+              <MagnifyingGlassIcon className="quiet pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2" />
+              <input
+                id="project-search"
+                type="search"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Search projects or skills"
+                aria-describedby="project-results"
+                className="field pl-12"
+              />
+            </div>
+            {categorySelect}
+            <label htmlFor="project-sort" className="sr-only">Sort projects</label>
             <select
               id="project-sort"
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value)}
-              className={`w-full rounded-2xl border px-4 py-3 text-sm outline-none transition-colors ${
-                isDarkMode
-                  ? "border-[#586e75] bg-[#073642] text-[#fdf6e3]"
-                  : "border-[#93a1a1] bg-[#e6eef8] text-[#002b36]"
-              }`}
+              className="field w-[8.5rem] px-2 text-sm sm:w-52 sm:px-4 sm:text-base"
             >
-              {Object.entries(SORT_OPTIONS).map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
+              <option value="newest">Newest first</option>
+              <option value="featured">Featured first</option>
+              <option value="alphabetical">A-Z</option>
             </select>
           </div>
+        </>
+      )}
+
+      {!compact && (
+        <div role="group" aria-label="Filter projects by focus area" className="hidden flex-wrap gap-2 sm:flex">
+          {tagOptions.map((item) => (
+            <button
+              type="button"
+              key={item}
+              aria-pressed={item === tag}
+              onClick={() => setTag(item)}
+              className="rule muted rounded-md border px-3 py-2 text-sm font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)] aria-pressed:border-[var(--text-primary)] aria-pressed:bg-[var(--text-primary)] aria-pressed:text-[var(--page-bg)]"
+            >
+              {tagLabels[item] || item}
+            </button>
+          ))}
         </div>
-      ) : (
-        <div className="mt-6 flex w-full max-w-[1200px] items-center justify-between gap-4 rounded-2xl border px-5 py-4 text-sm sm:text-base">
-          <p className={isDarkMode ? "text-[#93a1a1]" : "text-[#586e75]"}>
-            A quick view of the projects that best represent my recent work.
+      )}
+      {!compact && (
+        <div className="quiet my-5 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <p id="project-results" role="status" className="min-w-0 [overflow-wrap:anywhere]">
+            Showing {filteredProjects.length} project{filteredProjects.length === 1 ? "" : "s"}
+            {deferredSearchTerm ? ` for "${deferredSearchTerm}"` : ""}.
           </p>
-          <Link href="/projects" className="font-semibold text-[#268bd2] hover:text-[#2aa198]">
-            View all
-          </Link>
+          {(searchTerm || tag !== "All") && (
+            <button type="button" className="text-link text-sm" onClick={reset}>Clear filters</button>
+          )}
         </div>
       )}
 
-      <div
-        aria-label="Filter projects by focus area"
-        className={`mt-6 flex flex-wrap items-center justify-center gap-2 py-2 text-sm transition-colors duration-300 ${
-          isDarkMode ? "text-[#93a1a1]" : "text-[#002b36]"
-        }`}
-      >
-        {tagOptions.map((item) => (
-          <ProjectTag key={item} onClick={setTag} name={item} isSelected={tag === item} />
-        ))}
-      </div>
-
-      {!compact ? (
-        <p
-          id="project-results"
-          role="status"
-          aria-live="polite"
-          className={`mb-6 text-sm ${isDarkMode ? "text-[#93a1a1]" : "text-[#586e75]"}`}
-        >
-          Showing {filteredProjects.length} project{filteredProjects.length === 1 ? "" : "s"}
-          {searchTerm ? ` for "${searchTerm}"` : ""}.
-        </p>
-      ) : null}
-
-      {filteredProjects.length > 0 ? (
-        <ul className="grid w-full max-w-[1200px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {filteredProjects.length ? (
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
-            <li
-              key={project.id}
-              className="project-card-shell"
-            >
-              <ProjectCard {...project} imgUrl={project.image} />
+            <li key={project.id} className="project-card-shell min-w-0">
+              <ProjectCard project={project} compact={compact} />
             </li>
           ))}
         </ul>
       ) : (
-        <div
-          className={`mt-6 w-full max-w-[1200px] rounded-2xl border px-6 py-10 text-center ${
-            isDarkMode ? "border-[#586e75] bg-[#073642] text-[#93a1a1]" : "border-[#93a1a1] bg-[#e6eef8] text-[#586e75]"
-          }`}
-        >
-          No projects match that filter yet. Try another keyword or category.
-        </div>
+        <p className="muted py-14 text-center">No projects match this category and search. Try another keyword.</p>
       )}
     </section>
   );
-};
-
-export default ProjectsSection;
+}
