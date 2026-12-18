@@ -47,6 +47,18 @@ export const educationData = [
         achievement:
           "Achieved A+",
       },
+      {
+        name: "ECE 209AS - Special Topics in Circuits and Embedded Systems",
+        achievement: "Achieved A+",
+      },
+      {
+        name: "CS 259 - Current Topics in Computer Science: System Design/Architecture",
+        achievement: "Achieved A",
+      },
+      {
+        name: "ECE 297 - Seminar Series: Electrical Engineering",
+        achievement: "Achieved S",
+      },
     ],
     researchExperience: [
       {
