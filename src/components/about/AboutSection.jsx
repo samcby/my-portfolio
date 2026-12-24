@@ -32,18 +32,19 @@ export default function AboutSection() {
 
   return (
     <section id="about">
-      <div className="grid items-start gap-7 md:grid-cols-[minmax(180px,27%)_1fr] lg:gap-14">
+      <div className="grid items-start gap-6 md:grid-cols-[minmax(180px,25%)_1fr] md:gap-10 lg:gap-16">
         <Image
           src="/images/selfies.jpg"
           alt="Illustrated portrait of Sam Chen at UCLA"
           width={320}
           height={320}
           priority
-          className="aspect-square w-40 rounded-xl object-cover md:w-full"
-          sizes="(max-width: 767px) 160px, 320px"
+          className="aspect-square w-32 rounded-xl object-cover md:w-full"
+          sizes="(max-width: 767px) 128px, 296px"
         />
-        <div className="muted max-w-[47rem] space-y-4 leading-[1.8]">
-          <p className="text-[1.1rem] leading-relaxed text-[var(--text-primary)] sm:text-xl">
+        <div className="muted max-w-[47rem] space-y-4 leading-7">
+          <h1 className="page-heading pb-2 text-[var(--text-primary)]">About Me</h1>
+          <p className="text-[1.0625rem] leading-relaxed text-[var(--text-primary)] sm:text-lg">
             I&apos;m <strong>Sam Chen</strong>, an IC design and computer architecture engineer
             pursuing an M.S. in Electrical and Computer Engineering at UCLA.
             I earned my B.E. in Microelectronics Science and Engineering and
@@ -67,7 +68,7 @@ export default function AboutSection() {
           <Link href="/hobbies" className="text-link">Explore my hobbies <ArrowRightIcon className="size-4" /></Link>
         </div>
       </div>
-      <div role="tablist" aria-label="About Sam Chen" className="rule mt-10 flex gap-5 border-b sm:mt-14 sm:gap-10">
+      <div role="tablist" aria-label="About Sam Chen" className="rule mt-[var(--section-space)] flex justify-between gap-3 border-b xs:justify-start xs:gap-10">
         {tabs.map(({ id, title }, index) => (
           <button
             key={id}
@@ -79,7 +80,7 @@ export default function AboutSection() {
             tabIndex={id === tab ? 0 : -1}
             onKeyDown={(event) => handleKeys(event, index)}
             onClick={() => setTab(id)}
-            className="muted -mb-px border-b-2 border-transparent py-3 text-sm font-bold hover:text-[var(--accent)] aria-selected:border-[var(--accent)] aria-selected:text-[var(--accent)] sm:text-base"
+            className="tab-link sm:text-base"
           >
             {title}
           </button>
@@ -93,7 +94,7 @@ export default function AboutSection() {
           aria-labelledby={id + "-tab"}
           tabIndex={0}
           hidden={id !== tab}
-          className="mt-9 sm:mt-12"
+          className="mt-[var(--block-gap)]"
         >
           {id === tab && <Panel />}
         </div>

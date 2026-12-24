@@ -3,7 +3,7 @@ import { ArrowRightIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
 
 export default function HomeContactPreview() {
   return (
-    <section className="rule flex flex-col justify-between gap-7 border-t py-14 md:flex-row md:items-center lg:py-20">
+    <section className="rule flex flex-col justify-between gap-8 border-t py-[var(--section-space)] md:flex-row md:items-center">
       <div className="max-w-xl">
         <p className="eyebrow mb-4">Contact me</p>
         <h2 className="section-title">Have an interesting hardware problem?</h2>

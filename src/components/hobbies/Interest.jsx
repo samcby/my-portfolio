@@ -92,15 +92,18 @@ export default function Interest() {
         if (event.pointerType === "mouse") setHovered(true);
       }}
       onPointerLeave={() => setHovered(false)}
-      className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)] md:gap-9 lg:gap-14"
+      className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)] md:grid-rows-[auto_1fr] md:gap-x-9 lg:gap-x-14"
     >
-      <figure>
+      <p className="muted -mt-2 text-sm md:col-start-2 md:row-start-1 md:mt-0 md:max-w-xs md:text-lg md:leading-7">
+        A few things I make time for outside the lab.
+      </p>
+      <figure className="min-w-0 md:col-start-1 md:row-span-2 md:row-start-1">
         <button
           type="button"
           aria-label={`View full photo: ${hobby.title}`}
           aria-haspopup="dialog"
           onClick={() => setExpanded(true)}
-          className="group relative block aspect-[6/5] w-full cursor-zoom-in overflow-hidden rounded-xl bg-[var(--surface-bg)] sm:aspect-[3/2] md:aspect-auto md:h-[clamp(23rem,35vw,30rem)]"
+          className="group relative block aspect-[6/5] w-full cursor-zoom-in overflow-hidden rounded-xl bg-[var(--surface-bg)] sm:aspect-[3/2] md:aspect-auto md:h-[clamp(22rem,34vw,29rem)]"
         >
           {HOBBIES.map((item, i) => {
             // Keep the adjacent frames ready to crossfade in either direction.
@@ -119,13 +122,21 @@ export default function Interest() {
               />
             );
           })}
+          {playing && (
+            <span
+              key={hobby.id}
+              aria-hidden="true"
+              className="slide-progress absolute inset-x-0 bottom-0 h-1 origin-left bg-white/90"
+              style={{ animationDuration: SLIDE_MS + "ms" }}
+            />
+          )}
           <span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-slate-950/50 text-white group-hover:bg-slate-950/75">
             <ArrowsPointingOutIcon className="size-5" />
           </span>
         </button>
-        <figcaption className="mt-5 min-h-[10.5rem] sm:min-h-[9rem]">
+        <figcaption className="mt-6 min-h-[10.5rem] sm:min-h-[9rem]">
           <div className="flex items-start justify-between gap-2">
-            <h2 aria-live={playing ? "off" : "polite"} className="pt-1 text-xl sm:text-[2rem] sm:leading-9">{hobby.title}</h2>
+            <h2 aria-live={playing ? "off" : "polite"} className="display pt-1 text-[1.65rem] leading-tight sm:text-4xl">{hobby.title}</h2>
             {controls(true)}
           </div>
           <p className="muted mt-2 max-w-[36rem] text-[0.96rem] leading-6">{hobby.description}</p>
@@ -144,7 +155,7 @@ export default function Interest() {
           )}
         </figcaption>
       </figure>
-      <ol className="rule grid grid-cols-7 content-start gap-x-2 md:grid-cols-1 md:border-t">
+      <ol className="rule grid grid-cols-7 content-start gap-x-2 md:col-start-2 md:row-start-2 md:grid-cols-1 md:border-t">
         {HOBBIES.map((item, i) => (
           <li key={item.id} className="rule md:border-b">
             <button
@@ -152,9 +163,9 @@ export default function Interest() {
               aria-pressed={i === index}
               title={item.title}
               onClick={() => setIndex(i)}
-              className={`group flex w-full items-center gap-4 text-left font-semibold hover:text-[var(--accent)] md:py-[clamp(0.75rem,1.15vw,1rem)] lg:text-lg ${i === index ? "accent" : "muted"}`}
+              className={`group flex w-full items-center gap-4 text-left font-semibold hover:text-[var(--accent)] md:py-3 lg:text-[1.0625rem] ${i === index ? "accent" : "muted"}`}
             >
-              <span aria-hidden="true" className="hidden font-mono text-xs lg:block">{number(i + 1)}</span>
+              <span aria-hidden="true" className="hidden font-mono text-xs tabular-nums lg:block">{number(i + 1)}</span>
               <span className="relative aspect-square w-full shrink-0 overflow-hidden rounded-md group-aria-pressed:ring-2 group-aria-pressed:ring-[var(--accent)] group-aria-pressed:ring-offset-2 group-aria-pressed:ring-offset-[var(--page-bg)] md:aspect-auto md:h-12 md:w-16 md:group-aria-pressed:ring-0 md:group-aria-pressed:ring-offset-0">
                 <Image src={item.image} alt="" fill sizes="64px" className="object-cover" style={{ objectPosition: item.position }} />
               </span>

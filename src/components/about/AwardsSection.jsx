@@ -16,7 +16,7 @@ const awards = [
 
 export default function AwardsSection() {
   return (
-    <section className="grid items-start gap-7 lg:grid-cols-[16rem_1fr] lg:gap-16">
+    <section className="degree-block">
       <div className="flex items-center gap-4 lg:flex-col lg:items-start">
         <Image src="/images/sysu.jpg" alt="Sun Yat-sen University emblem" width={74} height={74} className="size-[74px] rounded-full bg-white object-contain" />
         <div>
@@ -26,11 +26,11 @@ export default function AwardsSection() {
       </div>
       <ul className="grid gap-5 sm:grid-cols-2">
         {awards.map(({ title, category, icon: Icon }) => (
-          <li key={title} className="rule rounded-xl border p-6">
+          <li key={title} className="rule rounded-xl border bg-[var(--surface-bg)] p-6 sm:p-8">
             <p className="eyebrow flex items-center gap-3">
               <Icon aria-hidden="true" className="size-5 shrink-0" /> {category}
             </p>
-            <h4 className="mt-5 text-xl leading-snug">{title}</h4>
+            <h4 className="mt-5 text-[1.35rem] leading-snug">{title}</h4>
           </li>
         ))}
       </ul>

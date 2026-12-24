@@ -2,7 +2,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { ThemeProvider } from "@/context/ThemeContext";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import { Manrope, Newsreader } from "next/font/google";
 
 const bodyFont = Manrope({
   subsets: ["latin"],
@@ -10,7 +10,8 @@ const bodyFont = Manrope({
   variable: "--font-body",
 });
 
-const headingFont = Space_Grotesk({
+const headingFont = Newsreader({
+  axes: ["opsz"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-heading",

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowsRightLeftIcon } from "@heroicons/react/24/outline";
+import { ArrowsRightLeftIcon, CpuChipIcon, CubeIcon } from "@heroicons/react/24/outline";
 
 function MilkFrog() {
   const canvas = useRef(null);
@@ -43,7 +43,7 @@ function MilkFrog() {
           alt="A yellow milk frog with a cream belly standing on a blue chip"
           fill
           priority
-          sizes="(max-width: 639px) 90vw, (max-width: 1280px) 45vw, 565px"
+          sizes="(max-width: 767px) 400px, (max-width: 1320px) 44vw, 580px"
         />
       )}
       <button
@@ -62,8 +62,8 @@ function MilkFrog() {
         <canvas ref={canvas} aria-hidden="true" className="block size-full cursor-grab touch-pan-y active:cursor-grabbing" />
       </button>
       {ready && (
-        <span className="quiet pointer-events-none absolute inset-x-0 bottom-0 text-center text-xs">
-          Drag to rotate<span className="motion-reduce:hidden"> &middot; Tap to hop</span>
+        <span className="quiet pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center gap-1.5 text-xs">
+          <ArrowsRightLeftIcon className="size-4" /> Drag to rotate<span className="motion-reduce:hidden"> &middot; Tap to hop</span>
         </span>
       )}
     </>
@@ -73,7 +73,18 @@ function MilkFrog() {
 export default function HeroModel({ illustration }) {
   const [showChip, setShowChip] = useState(false);
   return (
-    <div className="relative mx-auto aspect-[6/5] w-full max-w-[360px] sm:max-w-none">
+    <div className="relative isolate mx-auto aspect-[6/5] w-full max-w-[400px] md:max-w-none">
+      {!showChip && (
+        <svg aria-hidden="true" className="hero-traces" viewBox="0 0 720 600" fill="none" stroke="currentColor">
+          <g id="leads" strokeWidth="1.2">
+            <path d="M0 140h115l79 79h53m-247-57h106l81 81h77M0 285h123l20-20h75M0 312h64l44 44h104M0 335h57l43 43h52M0 446h80l52-52h103"/>
+            {[[247,219],[264,243],[218,265],[212,356],[152,378],[235,394],[123,285],[80,446]].map(([x,y]) =>
+              <circle key={x} cx={x} cy={y} r="3.5" fill="var(--surface-bg)" />
+            )}
+          </g>
+          <use href="#leads" transform="translate(720, 0) scale(-1, 1)" />
+        </svg>
+      )}
       {showChip ? (
         <div className="absolute inset-0 grid place-items-center">{illustration}</div>
       ) : (
@@ -84,9 +95,10 @@ export default function HeroModel({ illustration }) {
         aria-label={showChip ? "Show interactive milk frog" : "Show chip illustration"}
         title={showChip ? "Show milk frog" : "Show chip illustration"}
         onClick={() => setShowChip(!showChip)}
-        className="icon-button absolute right-0 top-0"
+        className="quiet absolute right-0 top-0 flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-xs font-bold hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
       >
-        <ArrowsRightLeftIcon className="size-[18px]" />
+        {showChip ? <CubeIcon className="size-[18px]" /> : <CpuChipIcon className="size-[18px]" />}
+        {showChip ? "3D view" : "Chip view"}
       </button>
     </div>
   );

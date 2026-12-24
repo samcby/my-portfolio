@@ -2,7 +2,8 @@
 
 import { useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRightIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon, MagnifyingGlassIcon, Squares2X2Icon, ListBulletIcon } from "@heroicons/react/24/outline";
+import PageTitle from "@/components/ui/PageTitle";
 import ProjectCard from "./ProjectCard";
 import PROJECT_DATA from "@/data/projectData";
 
@@ -18,6 +19,7 @@ const tagLabels = {
 };
 
 export default function ProjectsSection({ compact = false }) {
+  const [view, setView] = useState("list");
   const [tag, setTag] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState(compact ? "featured" : "newest");
@@ -73,14 +75,16 @@ export default function ProjectsSection({ compact = false }) {
     setTag("All");
   }
 
+  const list = !compact && view === "list";
+  const filtering = Boolean(searchTerm || tag !== "All");
   const categorySelect = (
     <select
       aria-label="Filter projects by focus area"
       value={tag}
       onChange={(event) => setTag(event.target.value)}
       className={compact
-        ? "field w-auto max-w-full py-2 pl-3 text-sm"
-        : "field min-w-0 flex-1 px-2 text-sm sm:hidden"}
+        ? "field w-auto max-w-full py-2 pl-3 text-sm max-sm:min-w-0 max-sm:flex-1 max-sm:pl-2"
+        : "field min-w-0 flex-1 px-2 text-sm lg:hidden"}
     >
       {tagOptions.map((item) => (
         <option key={item} value={item}>
@@ -91,29 +95,28 @@ export default function ProjectsSection({ compact = false }) {
   );
 
   return (
-    <section id="projects" className={compact ? "pb-14 pt-12 lg:pb-20 lg:pt-14" : ""}>
+    <section id="projects" className={compact ? "pb-[var(--section-space)] pt-12 lg:pt-14" : ""}>
       {compact ? (
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
           <h2 className="section-title">
             {filteredProjects.some((project) => !project.featured) ? "Projects" : "Featured Projects"}
           </h2>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-3 sm:w-auto sm:gap-x-5">
             {categorySelect}
-            <Link className="text-link text-sm" href="/projects">
-              View all {PROJECT_DATA.length} projects <ArrowRightIcon className="size-4" strokeWidth={2} />
+            <Link className="text-link gap-1 text-sm" href="/projects">
+              <span>View all {PROJECT_DATA.length} projects</span> <ArrowRightIcon className="size-4" strokeWidth={2} />
             </Link>
           </div>
         </div>
       ) : (
         <>
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h1 className="page-heading">My Projects</h1>
-            <p className="muted text-sm tabular-nums sm:text-base">
+          <PageTitle title="My Projects">
+            <p className="quiet text-sm font-semibold tabular-nums">
               {PROJECT_DATA.length} projects &middot; {featuredCount} featured &middot; {tagOptions.length - 1} focus areas
             </p>
-          </div>
-          <div className="mb-5 mt-6 flex flex-wrap gap-3 sm:mt-8">
-            <div className="relative w-full sm:flex-1">
+          </PageTitle>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative w-full lg:flex-1">
               <label htmlFor="project-search" className="sr-only">Search projects</label>
               <MagnifyingGlassIcon className="quiet pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2" />
               <input
@@ -123,7 +126,7 @@ export default function ProjectsSection({ compact = false }) {
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Search projects or skills"
                 aria-describedby="project-results"
-                className="field pl-12"
+                className="field pl-12 max-xs:placeholder:text-sm"
               />
             </div>
             {categorySelect}
@@ -132,25 +135,40 @@ export default function ProjectsSection({ compact = false }) {
               id="project-sort"
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value)}
-              className="field w-[8.5rem] px-2 text-sm sm:w-52 sm:px-4 sm:text-base"
+              className="field w-[8.5rem] px-2 text-sm sm:w-48 sm:px-4"
             >
               <option value="newest">Newest first</option>
               <option value="featured">Featured first</option>
               <option value="alphabetical">A-Z</option>
             </select>
+            <div role="group" aria-label="Project layout" className="rule hidden rounded-lg border p-1 md:flex">
+              {[["list", ListBulletIcon], ["grid", Squares2X2Icon]].map(([mode, Icon]) => (
+                <button
+                  key={mode}
+                  type="button"
+                  aria-label={mode === "list" ? "List view" : "Grid view"}
+                  title={mode === "list" ? "List view" : "Grid view"}
+                  aria-pressed={view === mode}
+                  onClick={() => setView(mode)}
+                  className="icon-button size-10 rounded-md aria-pressed:bg-[var(--accent-soft)] aria-pressed:text-[var(--accent)]"
+                >
+                  <Icon className="size-5" />
+                </button>
+              ))}
+            </div>
           </div>
         </>
       )}
 
       {!compact && (
-        <div role="group" aria-label="Filter projects by focus area" className="hidden flex-wrap gap-2 sm:flex">
+        <div role="group" aria-label="Filter projects by focus area" className="rule mt-4 hidden flex-wrap gap-x-6 border-b lg:flex xl:gap-x-8">
           {tagOptions.map((item) => (
             <button
               type="button"
               key={item}
               aria-pressed={item === tag}
               onClick={() => setTag(item)}
-              className="rule muted rounded-md border px-3 py-2 text-sm font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)] aria-pressed:border-[var(--text-primary)] aria-pressed:bg-[var(--text-primary)] aria-pressed:text-[var(--page-bg)]"
+              className="tab-link"
             >
               {tagLabels[item] || item}
             </button>
@@ -158,22 +176,25 @@ export default function ProjectsSection({ compact = false }) {
         </div>
       )}
       {!compact && (
-        <div className="quiet my-5 flex flex-wrap items-center justify-between gap-2 text-sm">
+        <div className={filtering ? "quiet my-5 flex flex-wrap items-center justify-between gap-2 text-sm" : "sr-only"}>
           <p id="project-results" role="status" className="min-w-0 [overflow-wrap:anywhere]">
             Showing {filteredProjects.length} project{filteredProjects.length === 1 ? "" : "s"}
             {deferredSearchTerm ? ` for "${deferredSearchTerm}"` : ""}.
           </p>
-          {(searchTerm || tag !== "All") && (
+          {filtering && (
             <button type="button" className="text-link text-sm" onClick={reset}>Clear filters</button>
           )}
         </div>
       )}
 
       {filteredProjects.length ? (
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className={list
+          ? "rule divide-y divide-[var(--surface-border)] border-b"
+          : `grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 ${!compact && !filtering ? "mt-8" : ""}`}
+        >
           {filteredProjects.map((project) => (
             <li key={project.id} className="project-card-shell min-w-0">
-              <ProjectCard project={project} compact={compact} />
+              <ProjectCard project={project} compact={compact} list={list} />
             </li>
           ))}
         </ul>

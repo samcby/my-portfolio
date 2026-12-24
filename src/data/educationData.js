@@ -59,6 +59,10 @@ export const educationData = [
         name: "ECE 297 - Seminar Series: Electrical Engineering",
         achievement: "Achieved S",
       },
+      {
+        name: "CS 254 - Advanced Graphics Processing Unit Microarchitecture for Artificial Intelligence and Graphics Rendering",
+        achievement: "Achieved A+",
+      },
     ],
     researchExperience: [
       {

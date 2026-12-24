@@ -37,25 +37,25 @@ export default function TimelineDynamics() {
 
   return (
     <section aria-labelledby="timeline-title">
-      <h2 id="timeline-title" className="section-title mb-7">My Timeline</h2>
+      <h2 id="timeline-title" className="section-title mb-8">My Timeline</h2>
       <ol id="milestones">
         {TIMELINE_ITEMS.map((item) => (
-          <li key={item.date + item.title} className="group relative grid items-start gap-x-4 pl-[3.75rem] sm:gap-x-6 sm:pl-[4.25rem] md:grid-cols-[12.5rem_2.75rem_minmax(0,1fr)] md:pl-0">
-            <p className="accent mb-1 text-sm font-bold tabular-nums md:mb-0 md:pt-2.5">
+          <li key={item.date + item.title} className="group relative grid items-start gap-x-4 pl-[3.75rem] sm:gap-x-6 sm:pl-[4.25rem] md:grid-cols-[12rem_2.75rem_minmax(0,1fr)] md:pl-0 lg:grid-cols-[calc(23%-2.75rem)_2.75rem_minmax(0,1fr)]">
+            <p className="quiet mb-1 text-[0.8125rem] font-bold tabular-nums md:mb-0 md:pt-3">
               {item.date}
             </p>
             <div className="absolute inset-y-0 left-0 md:relative md:col-start-2 md:h-full">
               <span aria-hidden="true" className="absolute bottom-0 left-[21px] top-11 w-px bg-[var(--surface-border)] group-last:hidden" />
               <MilestoneLogo item={item} />
             </div>
-            <div className="max-w-[47rem] pb-8 group-last:pb-0 md:pt-1.5">
+            <div className="max-w-[47rem] pb-10 group-last:pb-0 md:pt-1.5">
               <h3 className="text-lg leading-snug sm:text-xl">{item.title}</h3>
-              <p className="muted mt-1 text-[0.93rem] font-semibold leading-6">{item.location}</p>
-              <p className="quiet mt-1 text-[0.93rem] leading-6">{item.description}</p>
+              <p className="accent mt-1.5 text-sm font-semibold leading-6">{item.location}</p>
+              <p className="muted mt-2 text-[0.9375rem] leading-[1.7]">{item.description}</p>
               {item.details && (
                 <button
                   type="button"
-                  className="text-link mt-2 py-1 text-sm"
+                  className="text-link mt-1.5 py-1.5 text-sm"
                   aria-label={`View details for ${item.title}`}
                   aria-haspopup="dialog"
                   onClick={() => setSelected(item)}

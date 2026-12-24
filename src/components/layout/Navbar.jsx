@@ -53,20 +53,20 @@ export default function Navbar() {
   const themeLabel = isDarkMode ? "Switch to light theme" : "Switch to dark theme";
 
   return (
-    <nav ref={navRef} aria-label="Primary navigation" className="rule sticky top-0 z-40 border-b bg-[var(--page-bg)]">
-      <div className="wrap flex h-[var(--navbar-height)] items-center justify-between">
-        <Link href="/" aria-label="Sam Chen portfolio home" className="flex" onClick={() => setOpen(false)}>
+    <nav ref={navRef} aria-label="Primary navigation" className="site-nav rule sticky top-0 z-40 border-b">
+      <div className="wrap flex h-[var(--navbar-height)] items-center justify-between min-[900px]:grid min-[900px]:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" aria-label="Sam Chen portfolio home" className="flex justify-self-start" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
         <div className="hidden h-full gap-7 min-[900px]:flex lg:gap-10">
           {navigation}
         </div>
-        <div className="flex items-center">
+        <div className="flex items-center justify-self-end">
           <div className="hidden items-center min-[900px]:flex">
             <SocialLinks />
             <span className="mx-3 h-5 border-l rule" />
           </div>
-          <button type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel} className="icon-button">
+          <button type="button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel} className="icon-button bg-[var(--surface-bg)]">
             <SunIcon className="hidden size-[21px] dark:block" />
             <MoonIcon className="size-[21px] dark:hidden" />
           </button>
