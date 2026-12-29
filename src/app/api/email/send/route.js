@@ -2,18 +2,17 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
+const DEFAULT_FORM_ID = "xzegojrl";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const rateLimits = new Map();
 
-const escapeHtml = (value = "") =>
-  value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+const deliveryUnavailable = (status) =>
+  NextResponse.json(
+    { message: "Online delivery is temporarily unavailable. Please use the direct email link." },
+    { status }
+  );
 
 const cleanValue = (value, maxLength) =>
   typeof value === "string" ? value.trim().slice(0, maxLength) : "";
@@ -57,7 +56,10 @@ export async function POST(request) {
       );
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ message: "Invalid form submission." }, { status: 400 });
+    }
     const website = cleanValue(body.website, 200);
 
     // Silently accept bot submissions so the honeypot is not disclosed.
@@ -74,7 +76,7 @@ export async function POST(request) {
 
     const name = cleanValue(body.name, 100);
     const email = cleanValue(body.email, 254);
-    const subject = cleanValue(body.subject, 150);
+    const subject = cleanValue(body.subject, 150).replace(/[\r\n]+/g, " ");
     const message = cleanValue(body.message, 5000);
 
     if (!name || !email || !subject || !message) {
@@ -91,65 +93,41 @@ export async function POST(request) {
       );
     }
 
-    const resendApiKey = process.env.RESEND_API_KEY;
-    const toEmail = process.env.CONTACT_TO_EMAIL;
-    const fromEmail = process.env.CONTACT_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
-
-    if (!resendApiKey || !toEmail) {
-      return NextResponse.json(
-        {
-          message:
-            "Online delivery is temporarily unavailable. Please use the direct email link.",
-        },
-        { status: 503 }
-      );
+    const formId = process.env.FORMSPREE_FORM_ID?.trim() || DEFAULT_FORM_ID;
+    if (!/^[a-zA-Z0-9_-]+$/.test(formId)) {
+      return deliveryUnavailable(503);
     }
 
-    const response = await fetch("https://api.resend.com/emails", {
+    // Identify the contact page without forwarding cookies or URL parameters.
+    const origin = request.headers.get("origin") || new URL(request.url).origin;
+    const response = await fetch(`https://formspree.io/f/${formId}`, {
       method: "POST",
+      redirect: "error",
       headers: {
-        Authorization: `Bearer ${resendApiKey}`,
+        Accept: "application/json",
         "Content-Type": "application/json",
+        Referer: new URL("/contact", origin).href,
       },
       body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: email,
+        name,
+        email,
         subject: `[Portfolio] ${subject}`,
-        text: `New message from ${name} (${email})\n\n${message}`,
-        html: `
-          <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #0f172a;">
-            <h2 style="margin-bottom: 12px;">New portfolio contact</h2>
-            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-            <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
-            <p><strong>Message:</strong></p>
-            <p>${escapeHtml(message).replaceAll("\n", "<br />")}</p>
-          </div>
-        `,
+        message,
       }),
       signal: AbortSignal.timeout(10000),
     });
 
-    if (!response.ok) {
-      return NextResponse.json(
-        {
-          message:
-            "Online delivery is temporarily unavailable. Please use the direct email link.",
-        },
-        { status: 502 }
-      );
+    if (!response.ok) return deliveryUnavailable(response.status === 429 ? 429 : 502);
+
+    const result = await response.json().catch(() => null);
+    // Formspree returns a next URL on success. Keep the visitor on this page.
+    if (result?.error || result?.errors?.length || typeof result?.next !== "string") {
+      return deliveryUnavailable(502);
     }
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error("Contact API error:", error);
-    return NextResponse.json(
-      {
-        message:
-          "The message could not be sent. Please use the direct email link.",
-      },
-      { status: 500 }
-    );
+    console.error("Contact API error:", error.name);
+    return deliveryUnavailable(error.name === "TimeoutError" ? 504 : 502);
   }
 }

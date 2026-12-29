@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRightIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
+import { CONTACT_EMAIL } from "@/data/contact";
 
 export default function HomeContactPreview() {
   return (
@@ -16,8 +17,8 @@ export default function HomeContactPreview() {
         <Link href="/contact" className="action">
           Send a message <ArrowRightIcon className="size-4" />
         </Link>
-        <a href="mailto:samchenbingyu@gmail.com" className="text-link">
-          <EnvelopeIcon className="size-5" /> samchenbingyu@gmail.com
+        <a href={`mailto:${CONTACT_EMAIL}`} className="text-link">
+          <EnvelopeIcon className="size-5" /> {CONTACT_EMAIL}
         </a>
       </div>
     </section>

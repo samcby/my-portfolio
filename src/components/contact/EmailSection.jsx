@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { ArrowRightIcon, ArrowUpRightIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
+import { CONTACT_EMAIL } from "@/data/contact";
 
 const initialStatus = { type: "idle", message: "" };
+const unconfirmed = "Delivery could not be confirmed. Please use the direct email link.";
 
 const EmailSection = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -11,6 +13,7 @@ const EmailSection = () => {
 
   const sendEmail = async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
     setStatus(initialStatus);
 
     const form = event.currentTarget;
@@ -23,12 +26,11 @@ const EmailSection = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const result = await response
-        .json()
-        .catch(() => ({ message: "The message could not be sent." }));
+      const result = await response.json().catch(() => null);
 
-      if (!response.ok) {
-        throw new Error(result.message || "The message could not be sent.");
+      if (!response.ok || result?.ok !== true) {
+        setStatus({ type: "error", message: result?.message || unconfirmed });
+        return;
       }
 
       setStatus({
@@ -36,13 +38,8 @@ const EmailSection = () => {
         message: "Thanks for reaching out. I will reply as soon as I can.",
       });
       form.reset();
-    } catch (error) {
-      setStatus({
-        type: "error",
-        message:
-          error.message ||
-          "The message could not be sent. Please use the direct email link instead.",
-      });
+    } catch {
+      setStatus({ type: "error", message: unconfirmed });
     } finally {
       setIsSubmitting(false);
     }
@@ -57,8 +54,8 @@ const EmailSection = () => {
           conversations about IC design, EDA, computer architecture, and hardware acceleration.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a href="mailto:samchenbingyu@gmail.com" className="text-link">
-            <EnvelopeIcon className="size-5" /> samchenbingyu@gmail.com
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-link">
+            <EnvelopeIcon className="size-5" /> {CONTACT_EMAIL}
           </a>
           <a
             href="https://www.linkedin.com/in/bingyu-chen-b85b36324/"
@@ -92,7 +89,7 @@ const EmailSection = () => {
             </button>
           </div>
         ) : (
-          <form onSubmit={sendEmail} aria-busy={isSubmitting} className="space-y-6">
+          <form method="post" onSubmit={sendEmail} aria-busy={isSubmitting} className="space-y-6">
             <div className="grid gap-6 sm:grid-cols-2">
               <ContactField id="name" label="Your Name" type="text" autoComplete="name" maxLength={100} />
               <ContactField id="email" label="Your Email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" />
@@ -121,8 +118,8 @@ const EmailSection = () => {
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
             <p className="quiet text-[0.82rem] leading-5">
-              Your information is used only to reply to this message. If delivery is unavailable, please{" "}
-              <a href="mailto:samchenbingyu@gmail.com" className="accent underline">email me directly</a>.
+              Formspree processes your message and contact details. You can also{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="accent underline">email me directly</a>.
             </p>
             {status.type === "error" && (
               <p role="alert" className="text-sm font-semibold text-red-700 dark:text-red-300">{status.message}</p>
